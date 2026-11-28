@@ -2559,6 +2559,6 @@
 - **Honest gaps, stated in the article:** the FPP is a bucket (not the filter's real error rate), the divisor is rows rather than distinct values, and the verdicts are chunk-level even though page-level statistics are decoded and displayed.
 - **Measured example:** an Arrow-written 5-row, one-group sample with `product` ranging from 'Headphones' to 'Mouse' scans a `product = 'Keyboard'` predicate at 0% savings because no bloom filter exists to prove absence.
 - **The two 0.0% causes:** a misspelled column never reaches the savings denominator, while a chunk without statistics reaches it and is scored as a scan. Same number, opposite meaning.
-- **Score:** 0.9672 / A (title 1.0, hook 1.0, ending 1.0, transitions 1.0, specificity 0.9553, evidence 0.949, readability 0.9445, voice 0.9441)
+- **Score:** 0.9652 / A (title 1.0, hook 1.0, ending 1.0, transitions 1.0, specificity 0.9552, evidence 0.9483, readability 0.928, voice 0.9441)
 - Assets: umbrella PIL stack, pre-measure gate PASS before render, `vision_analyze` on all 4 PNGs; card 3 re-rendered from 2-col to 3+2 after the visual check showed the panel bottoms empty.
 - Links: tool page + `/en/samples/parquet-pruning-samples` + `/en/categories/data-analysis` + `/en/tools` root, all manifest-validated.

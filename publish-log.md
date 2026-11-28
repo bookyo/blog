@@ -2083,7 +2083,7 @@ Audit-only run; **1 defect class found and fixed on 2 posts** (2 content-only PO
 - **Title:** Parquet Pruning: What Min/Max Can Never Prove, What 96 Bytes Can
 - **Tool:** `parquet-bloom-filter-zonemap-dictionary-and-column-statistics-pruner-evaluator` (Data Analysis)
 - **date_gmt** sent `2026-11-28T11:53:18`, stored identical; `date` `2026-11-28T19:53:18` (delta exactly +8 h); `status: publish` on the first POST, `featured_media: 0`.
-- **Score:** 0.9672 / A (title 1.0, hook 1.0, ending 1.0, transitions 1.0, specificity 0.9553, evidence 0.949, readability 0.9445, voice 0.9441, structure 0.9487, medium_fit 0.9325). Three scoring rounds on disk; the winning draft is the third.
+- **Score:** 0.9652 / A (title 1.0, hook 1.0, ending 1.0, transitions 1.0, specificity 0.9552, evidence 0.9483, readability 0.928, voice 0.9441, structure 0.9487, medium_fit 0.9325). Three scoring rounds on disk; the winning draft is the third. The 0.9672 printed before the two lead `<strong>` tags were added; the archived `article.md` is the text that scores 0.9652.
 - **Voice went 0.0 -> 0.944 in one pass** by cutting the `every` -> `very` substring hits (5 in draft 1) and the `rather than` hedges (4), then adding strong verbs to saturation (11 -> 28 hits against a 25.8 target).
 - **Body:** 8 H2, 0 H1, 0 H3, 7 `<li>` in 2 lists, 4 `<p>`-balanced blocks; 2146 words of source, 2085 words after md_to_html.
 - **Cards:** 5-tile (five predicate shapes), 4-tile compact (96 B / 768 bits / 50 rows / 15.36 bits per value), 5-tile 3+2 (what each savings number says). Pre-measure gate PASS before render; `vision_analyze` on all 4 PNGs.
