@@ -2547,3 +2547,18 @@
 - **Measured example:** the bundled two-page sample returns 7 display formulas / 6 numbered in display scope and 12 formulas (7 display + 5 inline) with scope set to all - the same page, two counts.
 - Assets: umbrella PIL stack, pre-measure gate all PASS before render, `vision_analyze` on all 4 PNGs caught the card-2 count-vs-tiles defect pre-POST (retitled from "Three Thresholds" over five tiles).
 - Links: 1 tool anchor + 1 `/en/tools` root. No sample anchor - the sample manifest carries no `toolId` for this tool.
+
+## Parquet Pruning: What Min/Max Can Never Prove, What 96 Bytes Can
+
+- **Post:** WordPress 9463 - https://blog.flowrust.com/2026/11/28/parquet-pruning-zone-map-bloom-filter-field-guide/
+- **Tool:** `parquet-bloom-filter-zonemap-dictionary-and-column-statistics-pruner-evaluator` (Data Analysis)
+- **Thesis:** a zone map is one bit per row group and a bloom filter is one bit per value. Min/max can rule a row group out and can never rule a value out, so pruning resolution is chosen by whoever wrote the file.
+- **The repetition is the point:** on the 100-row / two-row-group fixture, `id = 75` and `id > 60` both save exactly 50% by completely different routes, while `name = 'zeta'` saves 100% without any bloom filter involved. `(N-1)/N` sets the ceiling at 2 groups, 10 groups, and 100 groups alike.
+- **`!=` never prunes, under any data:** the evaluator returns false for it unconditionally, because a chunk spanning 1 to 50 holds no 75 but does hold 25 and 40.
+- **Numbers independently derived:** 96 B filter = 3 x 32 B blocks = 768 bits; 768 / 50 rows = 15.36 bits per value; the spec table's first bucket at or above 16.9 returns 0.1%, so the printed rate is a bucket and not a measurement.
+- **Honest gaps, stated in the article:** the FPP is a bucket (not the filter's real error rate), the divisor is rows rather than distinct values, and the verdicts are chunk-level even though page-level statistics are decoded and displayed.
+- **Measured example:** an Arrow-written 5-row, one-group sample with `product` ranging from 'Headphones' to 'Mouse' scans a `product = 'Keyboard'` predicate at 0% savings because no bloom filter exists to prove absence.
+- **The two 0.0% causes:** a misspelled column never reaches the savings denominator, while a chunk without statistics reaches it and is scored as a scan. Same number, opposite meaning.
+- **Score:** 0.9672 / A (title 1.0, hook 1.0, ending 1.0, transitions 1.0, specificity 0.9553, evidence 0.949, readability 0.9445, voice 0.9441)
+- Assets: umbrella PIL stack, pre-measure gate PASS before render, `vision_analyze` on all 4 PNGs; card 3 re-rendered from 2-col to 3+2 after the visual check showed the panel bottoms empty.
+- Links: tool page + `/en/samples/parquet-pruning-samples` + `/en/categories/data-analysis` + `/en/tools` root, all manifest-validated.

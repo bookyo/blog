@@ -2076,3 +2076,20 @@ Audit-only run; **1 defect class found and fixed on 2 posts** (2 content-only PO
 - Audit: `audit_post_content` **0 findings**; REST raw and rendered both `h1=0 h2=8 h3=0 pre=0 cards=3 poster=1 img=4 p-shell=0`; live balanced-depth `entry-content` slice `h1=0 h2=8 h3=0 cards=3 poster=1 img=4`, 0 `data-cfemail`.
 - Links: 2 anchors - `/en/tools/pdf-latex-mathml-mathjax-formula-extractor-and-equation-number-preserver` (validated against `tool-manifest.json`, 200 live) and the `/en/tools` root. No sample anchor: `sample-manifest.json` has no `toolId` for this tool, so none was invented.
 - Assets: poster 1080x800, cards 1600x900 each. `date_gmt` sent `2026-11-27T23:21:34`, stored identical with `date` `2026-11-28T07:21:34` (delta exactly +8 h), `featured_media: 0`.
+
+## 2026-11-28 19:53 CST / 2026-11-28T11:53:18 UTC - WordPress 9463
+
+- **Post:** 9463 - https://blog.flowrust.com/2026/11/28/parquet-pruning-zone-map-bloom-filter-field-guide/
+- **Title:** Parquet Pruning: What Min/Max Can Never Prove, What 96 Bytes Can
+- **Tool:** `parquet-bloom-filter-zonemap-dictionary-and-column-statistics-pruner-evaluator` (Data Analysis)
+- **date_gmt** sent `2026-11-28T11:53:18`, stored identical; `date` `2026-11-28T19:53:18` (delta exactly +8 h); `status: publish` on the first POST, `featured_media: 0`.
+- **Score:** 0.9672 / A (title 1.0, hook 1.0, ending 1.0, transitions 1.0, specificity 0.9553, evidence 0.949, readability 0.9445, voice 0.9441, structure 0.9487, medium_fit 0.9325). Three scoring rounds on disk; the winning draft is the third.
+- **Voice went 0.0 -> 0.944 in one pass** by cutting the `every` -> `very` substring hits (5 in draft 1) and the `rather than` hedges (4), then adding strong verbs to saturation (11 -> 28 hits against a 25.8 target).
+- **Body:** 8 H2, 0 H1, 0 H3, 7 `<li>` in 2 lists, 4 `<p>`-balanced blocks; 2146 words of source, 2085 words after md_to_html.
+- **Cards:** 5-tile (five predicate shapes), 4-tile compact (96 B / 768 bits / 50 rows / 15.36 bits per value), 5-tile 3+2 (what each savings number says). Pre-measure gate PASS before render; `vision_analyze` on all 4 PNGs.
+- **One card re-rendered pre-POST:** card 3 was first built on `render_card_input_output_2col` with 3 rows, and `vision_analyze` reported the bottom half of both panels empty (the known `col_h=580` + 3-row gap). Rebuilt on `render_card_5tile_3plus2` with 5 rows: the repetition (two 50% rows) and the two 0.0% causes now sit side by side, and the canvas is full.
+- **Media:** poster-20261128-1 (9459), card1 (9460), card2 (9461), card3 (9462); alts written inline and ASCII-clean -> 4/4 present on readback; all 4 PNGs 200 `image/png` on HEAD.
+- **Audit:** `audit_post_content` **0 findings**; REST `h1=0 h2=8 h3=0 cards=3 poster=1 img=4 p-shell=0`; live balanced-depth `entry-content` slice `h1=0 h2=8 figure=4 li=7 ul=2`, 0 `data-cfemail`.
+- **Links:** 4 anchors, all validated against the manifests - tool page, `/en/samples/parquet-pruning-samples`, `/en/categories/data-analysis` (308 -> `/en/tools?category=data-analysis`, 200 with the correct `Browse the tool catalog - Data Analysis` title), `/en/tools` root.
+- **Stroke of luck worth recording:** the fixture is 100 rows in two row groups, so *both* a point lookup and a range predicate score exactly 50%. That repetition is the article's spine, and it falls out of the arithmetic `(N-1)/N` rather than out of either query.
+- **Verified by re-derivation, not by copying the manifest:** 96 bytes = 3 blocks x 32 B = 768 bits; 768 / 50 rows = 15.36 bits per value; `15.36 <= 16.9` lands in the spec bucket that returns 0.1%. The report's "15.4 bits/value" is the same number rounded.

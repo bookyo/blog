@@ -98,3 +98,5 @@ carmichael-function-done 2026-11-27 https://blog.flowrust.com/2026/11/27/carmich
 
 
 pdf-latex-mathml-mathjax-formula-extractor-and-equation-number-preserver-done 2026-11-28 https://blog.flowrust.com/2026/11/28/pdf-formula-extractor-field-guide-when-font-names-baselines-and-margin-numbers-are-the-only-evidence/
+
+parquet-bloom-filter-zonemap-dictionary-and-column-statistics-pruner-evaluator-done 2026-11-28 https://blog.flowrust.com/2026/11/28/parquet-pruning-zone-map-bloom-filter-field-guide/
