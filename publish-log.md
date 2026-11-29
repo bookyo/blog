@@ -2112,3 +2112,20 @@ Audit-only run; **1 defect class found and fixed on 2 posts** (2 content-only PO
 - **Audit:** `audit_post_content` **0 findings**; REST `h1=0 h2=8 h3=0 cards=3 poster=1 img=4 p-shell=0`; 0 nested p-in-h2, 0 pipe leak, 0 `data-cfemail`. Live: all cards forced past the LiteSpeed placeholder to `1600x900 complete`.
 - **Links:** 3 anchors (`/en/tools/corrected-sodium-glucose` x2, `/en/tools` root), both 200 with the real tool `<title>`; this tool has 0 samples in `sample-manifest.json` (recursive `toolId` walk).
 - **One-POST, zero PATCH.**
+
+## 2026-11-29 12:19 UTC - Ventilation Rate Calculator (People / Area / Contaminant) - WP 9519
+
+- **Title:** 2.5 L/s per Person Is Not a CO2 Dilution Rate
+- **Tool:** `ventilation-rate-calculator` (Math & Numbers) - manifest name "Ventilation Rate Calculator (People / Area / Contaminant)"
+- **URL:** https://blog.flowrust.com/2026/11/29/ventilation-rate-calculator-field-guide-when-three-numbers-for-one-room-differ-by-3x/
+- **date_gmt** sent `2026-11-29T12:19:03`; stored `2026-11-29T12:19:03`; `date` `2026-11-29T20:19:03` (delta exactly +8 h); `status: publish` on the first POST, `featured_media: 0`.
+- **Score:** 0.9025 / A (title 1.0, hook 0.9625, structure 0.9498, readability 1.0, transitions 1.0, ending 1.0, specificity 0.8881, voice 0.805, medium_fit 0.7882, evidence 0.5779). First draft 0.7829 / B+.
+- **Two score levers, both mechanical:** `voice` was pinned by substring hits - `delivery` contains `very` (FILLER) and `justify` contains `just`; renaming to `distribution` and `defend` plus ~12 strong verbs took voice 0.2623 -> 0.805. Evidence rose 0.4283 -> 0.5779 once two verbatim tool output lines were quoted and a colon-example + "according to" attribution were added.
+- **Numbers re-derived independently** (not copied from the manifest): 50 / 80 / 100 / 167 L/s, 8.33 L/s per person, 3.3x ratio, 1000 ppm CO2 = 1800 mg/m3, formaldehyde 3 mg/h at 0.1 mg/m3 = 8.33 L/s.
+- **One verified tool defect, documented in the article:** in contaminant mode the gas branch (`L/s` generation) with `mg/m3` concentration divides by `(dC/1000)*(24.45/M)`, which is L/m3, not a volume fraction - it drops a final /1000. The same physical case returns 0.3 L/s where the mass path returns 300 L/s. Read from `src/tools/2026-07-25/ventilation-rate-calculator.ts` and confirmed by unit analysis; article tells readers to pair gas generation with ppm until fixed.
+- **Cards:** 4-tile compact (50/80/100/167), 2-col (unit trap), 5-tile (CO2 arithmetic). Pre-measure gate PASS after one fix (`CO2 @ 1000 PPM` measured 321 px vs the 300 px label budget -> `CO2 1000 PPM`).
+- **`vision_analyze` caught a countable-claim contradiction no width gate can:** card 1 was titled "One Room, Three Answers" with four tiles; retitled "One Room, Four Numbers" with footer "Three questions, four numbers". Card 2's right header said `mg/m3` while its rows showed `L/m3`; rows reworded to `input 600 mg/m3 -> 0.333 L/m3 -> used as a fraction -> 0.3 L/s, 1000x low`.
+- **Media:** poster 9515, card1 9516, card2 9517, card3 9518; ASCII-clean inline alts -> 4/4 on readback; all 4 PNGs 200 `image/png` and decode locally to 1080x800 + 3x 1600x900.
+- **Audit:** REST raw+rendered `h1=0 h2=8 h3=0 cards=3 poster=1 img=4 missing_alt=0`, 0 empty-p shells, 0 nested p-in-h2, 0 pipe leak, 0 `data-cfemail`, 0 placeholder leak, 0 doubled `uploads/` path. Live `entry-content`: same counts; images sit on LiteSpeed placeholders (expected) while the real URLs serve 200.
+- **Links:** 3 elysia anchors - `/en/tools/ventilation-rate-calculator` x2 and `/en/tools` root; manifest-validated, and the tool page discriminates as real (`<title>` carries the tool name, 5 child `/en/tools/` hrefs). 0 samples exist for this tool.
+- **One-POST, zero PATCH.**

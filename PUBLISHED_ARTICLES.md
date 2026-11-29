@@ -2574,3 +2574,11 @@
 - **Score:** 0.9842 / A (title 1.0, hook 1.0, readability 1.0, transitions 1.0, ending 1.0, evidence 0.9933)
 - Assets: umbrella PIL stack; pre-measure gate PASS before render; `vision_analyze` on all 4 PNGs caught a wrong pair on card 1 (129.6 vs 131.2 on a 0.8 gap) which was corrected and re-rendered.
 - Links: tool page x2 + `/en/tools` root, all manifest-validated; no samples exist for this tool.
+
+- **2026-11-29 - 2.5 L/s per Person Is Not a CO2 Dilution Rate** (WP 9519, tool `ventilation-rate-calculator`)
+- **Spine:** one 20-person, 100 m2 office returns 50 / 80 / 167 L/s from the three modes; the 3.3x gap is three different questions, not three attempts at one answer.
+- **Verified defect in the tool:** contaminant mode + gas generation + `mg/m3` concentration drops a final /1000 (0.3 L/s where the mass path returns 300 L/s) because L/m3 is divided as if it were a volume fraction.
+- **Honest gaps in the article:** steady-state only (3000 s time constant on a 240 m3 room), Ez is a table lookup, per-person mode applies no Ez, occupant counts floor, 24.45 L/mol assumes 25 C.
+- **Score:** 0.9025 / A (hook 0.9625, structure 0.9498, readability 1.0, ending 1.0)
+- Assets: umbrella PIL stack; pre-measure gate PASS; `vision_analyze` caught a four-tile card titled "three answers" and a `mg/m3` header over `L/m3` rows, both fixed pre-POST.
+- Links: tool page x2 + `/en/tools` root, manifest-validated; no samples exist for this tool.
