@@ -2562,3 +2562,15 @@
 - **Score:** 0.9652 / A (title 1.0, hook 1.0, ending 1.0, transitions 1.0, specificity 0.9552, evidence 0.9483, readability 0.928, voice 0.9441)
 - Assets: umbrella PIL stack, pre-measure gate PASS before render, `vision_analyze` on all 4 PNGs; card 3 re-rendered from 2-col to 3+2 after the visual check showed the panel bottoms empty.
 - Links: tool page + `/en/samples/parquet-pruning-samples` + `/en/categories/data-analysis` + `/en/tools` root, all manifest-validated.
+
+## 2026-11-29 | Why a Sodium of 128 Can Mean 136
+
+- **Tool:** Corrected Sodium (Glucose) Calculator (`corrected-sodium-glucose`, Health)
+- **Hook:** sodium is a concentration, and hyperglycemia moves the denominator — 128 beside a glucose of 600 is really 136 under Katz.
+- **The two coefficients:** Katz 1973 (1.6 per 100 mg/dL) vs Hillier 1999, measured directly (2.4). The gap is exactly 0.8 mmol/L per 100 mg/dL above 100, so at Na 128 the LOW label persists to glucose 537.5 under Katz but drops at 391.7 under Hillier.
+- **Same patient, two answers:** Na 124 with glucose 900 gives 136.8 (Katz) or 143.2 (Hillier) — both "normal", with 8.2 vs 1.8 mmol/L of headroom below the 145 ceiling.
+- **Honest gaps in the article:** the coefficient is a population average, not a constant; pseudohyponatremia is a different artifact that no glucose correction repairs; and the corrected-sodium trend in DKA has no randomized fluid-strategy trial behind it.
+- **Two boundaries read from the source:** category assigned before rounding (134.96 prints 135.0 as LOW), and a negative correction for glucose below the 100 mg/dL baseline.
+- **Score:** 0.9842 / A (title 1.0, hook 1.0, readability 1.0, transitions 1.0, ending 1.0, evidence 0.9933)
+- Assets: umbrella PIL stack; pre-measure gate PASS before render; `vision_analyze` on all 4 PNGs caught a wrong pair on card 1 (129.6 vs 131.2 on a 0.8 gap) which was corrected and re-rendered.
+- Links: tool page x2 + `/en/tools` root, all manifest-validated; no samples exist for this tool.

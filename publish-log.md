@@ -2093,3 +2093,22 @@ Audit-only run; **1 defect class found and fixed on 2 posts** (2 content-only PO
 - **Links:** 4 anchors, all validated against the manifests - tool page, `/en/samples/parquet-pruning-samples`, `/en/categories/data-analysis` (308 -> `/en/tools?category=data-analysis`, 200 with the correct `Browse the tool catalog - Data Analysis` title), `/en/tools` root.
 - **Stroke of luck worth recording:** the fixture is 100 rows in two row groups, so *both* a point lookup and a range predicate score exactly 50%. That repetition is the article's spine, and it falls out of the arithmetic `(N-1)/N` rather than out of either query.
 - **Verified by re-derivation, not by copying the manifest:** 96 bytes = 3 blocks x 32 B = 768 bits; 768 / 50 rows = 15.36 bits per value; `15.36 <= 16.9` lands in the spec bucket that returns 0.1%. The report's "15.4 bits/value" is the same number rounded.
+
+## 2026-11-29 08:04 CST / 2026-11-29T00:04:56 UTC - WordPress 9486
+
+- **Title:** Why a Sodium of 128 Can Mean 136
+- **Tool:** `corrected-sodium-glucose` (Health) — manifest name "Corrected Sodium (Glucose) Calculator"
+- **URL:** https://blog.flowrust.com/2026/11/29/glucose-corrected-sodium-why-128-can-mean-136/
+- **date_gmt** sent `2026-11-29T00:04:56`, stored identical; `date` `2026-11-29T08:04:56` (delta exactly +8 h); `status: publish` on the first POST, `featured_media: 0`.
+- **Score:** 0.9842 / A (title 1.0, hook 1.0, readability 1.0, transitions 1.0, ending 1.0, evidence 0.9933, structure 0.9732, specificity 0.973, medium_fit 0.969, voice 0.9314).
+- **Voice carried every round:** 0.4862 -> 0.9521 -> 0.8626 -> 0.9314. The first jump was two `every` substring hits (`FILLER` contains `very`) plus `everyone`; the dip was density dilution as the body grew 1372 -> 1491 words, repaired with six strong verbs.
+- **Tool choice was deliberate, not the top scorer:** `warfarin-dose-adjustment` ranked first but its name repeats "adjust", and `FILLER` contains `just` — `adjusted`/`adjustment` would have maxed the 0.3 filler penalty. The second-ranked sodium tool has no substring collisions.
+- **Every number re-derived** from `na + coef*(glu-100)/100` and cross-checked against `src/tools/2026-08-08/corrected-sodium-glucose.ts`; the tool's own assertion (Na 124 / Glu 900 / Hillier -> 143.2) reproduces exactly.
+- **Two source-verified boundaries the description omits:** the category is applied to the unrounded value (Na 130 / Glu 410 -> 134.96 prints 135.0 and still reads LOW; Glu 412.5 lands exactly on NORMAL), and the linear formula subtracts for glucose under the 100 mg/dL baseline (Na 140 / Glu 60 -> 139.36).
+- **Argued spine:** 0.8 mmol/L per 100 mg/dL separates the coefficients, so at Na 128 Katz keeps the LOW label until glucose 537.5 while Hillier clears at 391.7 — a 146 mg/dL window with two opposite verdicts for one patient.
+- **Cards:** 4-tile compact (gap by glucose), 5-tile (1.6 / 2.4 / 0.8 / 135 / 145), 2-col worked example. Pre-measure gate PASS before render.
+- **`vision_analyze` caught a real arithmetic defect no width gate can:** card 1 tile 1 read `129.6 vs 131.2` for a 0.8 gap. Fixed to `129.6 vs 130.4`, re-rendered, and the render script now asserts `pair difference == stated gap` plus each value against the formula.
+- **Media:** poster 9482, card1 9483, card2 9484, card3 9485; inline ASCII-clean alts -> 4/4 on readback; all 4 PNGs 200 `image/png`, byte sizes identical to local files.
+- **Audit:** `audit_post_content` **0 findings**; REST `h1=0 h2=8 h3=0 cards=3 poster=1 img=4 p-shell=0`; 0 nested p-in-h2, 0 pipe leak, 0 `data-cfemail`. Live: all cards forced past the LiteSpeed placeholder to `1600x900 complete`.
+- **Links:** 3 anchors (`/en/tools/corrected-sodium-glucose` x2, `/en/tools` root), both 200 with the real tool `<title>`; this tool has 0 samples in `sample-manifest.json` (recursive `toolId` walk).
+- **One-POST, zero PATCH.**
