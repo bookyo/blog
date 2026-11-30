@@ -2593,4 +2593,13 @@
 - **Assets:** umbrella PIL stack; pre-measure gate PASS; `vision_analyze` caught a duplicated footer across two cards and an ambiguous v1 tile, both fixed pre-POST.
 - **Links:** 3 tool pages + 1 category landing page, manifest-validated; 0 samples exist for this tool.
 
-- 2026-11-30 | WP 9583 | Warfarin Dose Adjustment Calculator (INR Nomogram) | https://blog.flowrust.com/2026/11/30/warfarin-dose-nomogram-2026-11-30/
+## 2026-11-30 | The Warfarin Nomogram Says 5.25 mg. Tablets Do Not Come That Way.
+
+- **Tool:** `warfarin-dose-adjustment` (Health) | WP 9583 | https://blog.flowrust.com/2026/11/30/warfarin-dose-nomogram-2026-11-30/
+- **Score:** 0.9222 / A (readability 1.0, ending 1.0, transitions 1.0, structure 0.9537, title 0.9437, hook 0.8625, specificity 0.8748, voice 0.917, evidence 0.7828)
+- **Spine:** the nomogram moves a weekly total by a percentage; the pharmacy dispenses tablets. 36.75-40.25 mg/week contains 37.5 (= six 5 mg + one 7.5 mg) and 28.0-31.5 contains 30 (= 5 days at 4 mg, 2 days at 5 mg), which resolves the 5.25 mg/day artifact without a decimal pill.
+- **Verified by reading the tool source + a local Python replica of its branches:** the concrete weekly/daily dose fires only for the five two-ended percentage cells (INR below 4.1) - from 4.1 up the label is "Hold + reduce" or "about -20%", which carries no second `%`, so its regex never matches and no milligrams are returned. Band labels run to one decimal while the branches are strict `<=` thresholds, so an entered 3.05 answers as "3.1-3.5" and a 4.45 answers as "4.5-10.0" with vitamin K.
+- **Honest gaps in the article:** no tablet-schedule arithmetic in the tool; the ladder reads one INR and cannot see a slope; validity limited to adult steady-state maintenance at target 2.0-3.0; no validation against a prospective cohort.
+- **Assets:** umbrella PIL stack; pre-measure gate rejected 3 over-width tile labels pre-render (`WEEKLY TARGET` 324px, `A WEEK YOU CAN FILL` 430px, `THE OTHER BAND` 341px); `vision_analyze` on all four: 0 clipping, 0 tofu, footers consistent with their tiles.
+- **Links:** 2 tool pages + `/en/categories/health` (308 -> 200) + `/en/tools` root, manifest-validated; no samples for this tool.
+- **One-POST, zero PATCH.**
