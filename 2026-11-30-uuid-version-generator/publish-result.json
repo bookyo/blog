@@ -1,0 +1,27 @@
+{
+ "id": 9551,
+ "link": "https://blog.flowrust.com/2026/11/30/uuid-version-generator-2026-11-30/",
+ "slug": "uuid-version-generator-2026-11-30",
+ "date_gmt": "2026-11-30T00:48:30",
+ "status": "publish",
+ "media": {
+  "poster": {
+   "id": 9547,
+   "url": "https://blog.flowrust.com/wp-content/uploads/2026/11/poster-38.png"
+  },
+  "card1": {
+   "id": 9548,
+   "url": "https://blog.flowrust.com/wp-content/uploads/2026/11/card1-38.png"
+  },
+  "card2": {
+   "id": 9549,
+   "url": "https://blog.flowrust.com/wp-content/uploads/2026/11/card2-38.png"
+  },
+  "card3": {
+   "id": 9550,
+   "url": "https://blog.flowrust.com/wp-content/uploads/2026/11/card3-38.png"
+  }
+ },
+ "title": "Six UUID Versions. One Hex Digit Decides What You Leak.",
+ "date_gmt_sent": "2026-11-30T00:48:30"
+}

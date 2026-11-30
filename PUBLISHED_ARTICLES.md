@@ -2582,3 +2582,13 @@
 - **Score:** 0.9025 / A (hook 0.9625, structure 0.9498, readability 1.0, ending 1.0)
 - Assets: umbrella PIL stack; pre-measure gate PASS; `vision_analyze` caught a four-tile card titled "three answers" and a `mg/m3` header over `L/m3` rows, both fixed pre-POST.
 - Links: tool page x2 + `/en/tools` root, manifest-validated; no samples exist for this tool.
+
+## 2026-11-30 | Six UUID Versions. One Hex Digit Decides What You Leak.
+
+- **Tool:** `uuid-version-generator` (Development) | WP 9551 | https://blog.flowrust.com/2026/11/30/uuid-version-generator-2026-11-30/
+- **Score:** 0.9652 / A (title 1.0, hook 1.0, readability 1.0, transitions 1.0, ending 1.0, voice 0.9637, structure 0.975)
+- **Spine:** the version nibble (hex char 13) is a binding promise about what the other 122 bits contain - so v4 (122 random, leaks nothing), v7 (48-bit clock + 74 random, sorts and leaks a timestamp), v1 (48-bit node, leaks a host), v5 (deterministic SHA-1 of namespace + name) are four different disclosure contracts, not four flavours of the same thing.
+- **Verified empirically:** six v7 values from one loop do not sort - inside one millisecond the 74 random bits decide. Stated gap: one machine, one library, no counter-based monotonicity tested.
+- **Honest gaps in the article:** the v1 node on this Mac is a randomized per-host value (locally-administered bit set), not a burned-in MAC; 2^60 100 ns rollover lands in year 5235 and is called a curiosity, not a risk; v8 is only interoperable if both sides agree on your convention.
+- **Assets:** umbrella PIL stack; pre-measure gate PASS; `vision_analyze` caught a duplicated footer across two cards and an ambiguous v1 tile, both fixed pre-POST.
+- **Links:** 3 tool pages + 1 category landing page, manifest-validated; 0 samples exist for this tool.
