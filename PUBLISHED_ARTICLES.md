@@ -2592,3 +2592,5 @@
 - **Honest gaps in the article:** the v1 node on this Mac is a randomized per-host value (locally-administered bit set), not a burned-in MAC; 2^60 100 ns rollover lands in year 5235 and is called a curiosity, not a risk; v8 is only interoperable if both sides agree on your convention.
 - **Assets:** umbrella PIL stack; pre-measure gate PASS; `vision_analyze` caught a duplicated footer across two cards and an ambiguous v1 tile, both fixed pre-POST.
 - **Links:** 3 tool pages + 1 category landing page, manifest-validated; 0 samples exist for this tool.
+
+- 2026-11-30 | WP 9583 | Warfarin Dose Adjustment Calculator (INR Nomogram) | https://blog.flowrust.com/2026/11/30/warfarin-dose-nomogram-2026-11-30/
