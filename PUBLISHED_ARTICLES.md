@@ -2614,3 +2614,5 @@
 - **Assets:** umbrella PIL stack; vision QA caught a countable subtitle mismatch on card 1 and an unlabelled value order on card 2, both re-rendered before POST.
 - **Links:** tool page x2 + `/en/categories/text-processing` (308) + `/en/tools` root, manifest-validated; no samples for this tool.
 - **One content-only POST after publish (empty alt attributes); zero content defects.**
+
+- 2026-12-01 [Your Static Map Is Missing 3 Checks, Not Tiles](https://blog.flowrust.com/2026/12/01/static-svg-map-3-checks-geojson-tile-free-renderer-2026-12-01/) — openstreetmap-nominatim-geojson-static-svg-map-renderer-with-styled-poi-icons-and-route-overlay (Geography), WP 9632, score 0.9606/A
