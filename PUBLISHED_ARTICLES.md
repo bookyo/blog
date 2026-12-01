@@ -2603,3 +2603,14 @@
 - **Assets:** umbrella PIL stack; pre-measure gate rejected 3 over-width tile labels pre-render (`WEEKLY TARGET` 324px, `A WEEK YOU CAN FILL` 430px, `THE OTHER BAND` 341px); `vision_analyze` on all four: 0 clipping, 0 tofu, footers consistent with their tiles.
 - **Links:** 2 tool pages + `/en/categories/health` (308 -> 200) + `/en/tools` root, manifest-validated; no samples for this tool.
 - **One-POST, zero PATCH.**
+
+## 2026-12-01 - A 1948 Formula Counts Two Things. Clarity Is Not One.
+
+- **Tool:** `flesch-readability-score` (Text Processing) - WP post 9605, scored 0.9610 / A (1387 words, 8 H2).
+- **URL:** https://blog.flowrust.com/2026/12/01/flesch-readability-score-field-guide-when-a-1948-formula-counts-two-things/
+- **Spine:** two ratios and a constant. Flesch's own counting rules asked for units of thought and spoken figures; software splits on `[.!?]+`, so punctuation and decimals move the score more than prose quality.
+- **Measured, not copied:** 0.00 vs 8.34 for the same argument, 30.03 vs 40.18 for a semicolon-to-period swap, 87.81 vs 53.66 for decimals and abbreviations, raw -156.91 clamped to 0.00, and 9 of 16 dictionary words mis-counted by the syllable rule (8 under, which raises the score).
+- **Honest gaps:** no comprehension test, no reader panel; beyond about seventh grade the original scale under-rates difficulty; the 1948 paper scored 30 on its own formula.
+- **Assets:** umbrella PIL stack; vision QA caught a countable subtitle mismatch on card 1 and an unlabelled value order on card 2, both re-rendered before POST.
+- **Links:** tool page x2 + `/en/categories/text-processing` (308) + `/en/tools` root, manifest-validated; no samples for this tool.
+- **One content-only POST after publish (empty alt attributes); zero content defects.**
