@@ -1,0 +1,29 @@
+{
+ "id": 9658,
+ "link": "https://blog.flowrust.com/2026/12/02/imsi-validator-field-guide-when-fifteen-digits-and-no-check-digit-decide-valid/",
+ "slug": "imsi-validator-field-guide-when-fifteen-digits-and-no-check-digit-decide-valid",
+ "title": "Fifteen Digits, No Check Digit: What an IMSI Validator Proves",
+ "date_gmt": "2026-12-02T02:21:14",
+ "media": {
+  "poster": {
+   "id": 9654,
+   "url": "https://blog.flowrust.com/wp-content/uploads/2026/12/imsi-validator-poster.png",
+   "alt": "Fifteen digits with no check digit: what an IMSI validator can and cannot prove"
+  },
+  "card_1": {
+   "id": 9655,
+   "url": "https://blog.flowrust.com/wp-content/uploads/2026/12/imsi-validator-card-1-case-ladder.png",
+   "alt": "Five IMSI prefixes and the verdict the validator returns for each"
+  },
+  "card_2": {
+   "id": 9656,
+   "url": "https://blog.flowrust.com/wp-content/uploads/2026/12/imsi-validator-card-2-fixed-split.png",
+   "alt": "Four IMSIs and the MCC, MNC and carrier label the fixed two digit split produces"
+  },
+  "card_3": {
+   "id": 9657,
+   "url": "https://blog.flowrust.com/wp-content/uploads/2026/12/imsi-validator-card-3-numbers.png",
+   "alt": "212 country codes, 17 carrier tables, a 26 to 74 block split and 37 of 20000 invented inputs passing"
+  }
+ }
+}
