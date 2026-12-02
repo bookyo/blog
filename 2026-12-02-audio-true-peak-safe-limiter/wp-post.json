@@ -1,0 +1,13 @@
+{
+ "id": 9698,
+ "link": "https://blog.flowrust.com/2026/12/02/true-peak-safe-limiter-field-guide-when-a-sample-peak-ceiling-ships-overs-and-the-re-measure-loop-catches-them/",
+ "slug": "true-peak-safe-limiter-field-guide-when-a-sample-peak-ceiling-ships-overs-and-the-re-measure-loop-catches-them",
+ "date_gmt": "2026-12-02T14:50:24",
+ "media": {
+  "POSTER_URL": "https://blog.flowrust.com/wp-content/uploads/2026/12/poster-2.png",
+  "CARD1_URL": "https://blog.flowrust.com/wp-content/uploads/2026/12/card1-2.png",
+  "CARD2_URL": "https://blog.flowrust.com/wp-content/uploads/2026/12/card2-2.png",
+  "CARD3_URL": "https://blog.flowrust.com/wp-content/uploads/2026/12/card3-2.png"
+ },
+ "title": "Why Your Limiter Can Hold -1 dBFS but Not -1 dBTP"
+}

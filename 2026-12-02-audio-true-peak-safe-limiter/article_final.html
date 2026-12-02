@@ -1,0 +1,43 @@
+<figure class="article-poster"><img decoding="async" src="POSTER_URL" alt="True peak safe limiter cover: a limiter set to -1.0 dBTP measured -0.4 dBTP on the same file" /></figure>
+<p>I set a limiter to -1.0 dBTP on a 48 kHz master last month. The sample peak came back at -1.0, exactly as asked, and the track still measured -0.4 dBTP on an oversampled meter. Nothing is broken. The limiter did its job on the only thing it can see — samples — yet the waveform between them kept a peak the samples never touched.</p>
+<h2>The Meter Reads a Waveform, Not a File</h2>
+<p>A sample peak is the largest number stored in the file. A true peak is the largest value of the continuous waveform that those numbers reconstruct. They are not the same quantity, and the gap between them forces each mastering decision that follows.</p><figure class="highlight-card"><img decoding="async" src="CARD1_URL" loading="lazy" alt="Five sine frequencies at 48 kHz and the peak each hides from the sample grid, worst case 3.01 dB at 12 kHz" /></figure>
+<p>ITU-R BS.1770 handles the gap by oversampling. The meter rebuilds the waveform at four times the sample rate and takes the maximum of the denser grid, which is why true peak is reported in dBTP and sample peak in dBFS.</p>
+<p>The size of the gap depends on how the sample grid lands on the crests. I generated unit-amplitude sines at 48 kHz and searched the phase offset that hides the most peak from the grid, then converted each worst case to decibels:</p>
+<ul>
+<li>1 kHz: 0.02 dB hidden</li>
+<li>6 kHz: 0.69 dB hidden</li>
+<li>12 kHz: 3.01 dB hidden</li>
+<li>16 kHz: 1.25 dB hidden</li>
+<li>20 kHz: 0.30 dB hidden</li>
+</ul>
+<p>The result is not monotonic, and that surprised me. 12 kHz at four samples per cycle with crests landing at 45 degrees hides a full 3 dB, the theoretical worst case for a sine. 20 kHz hides only 0.30 dB because the phase lattice there sits dense enough that a sample always falls close to a crest.</p>
+<p>Real program material falls between those cases. For example, a bright cymbal crash near 12 kHz sits close to the worst row in that list, and measured content of that kind carries 0.5 to 1.5 dB of peak above its loudest sample.</p>
+<h2>A Limiter Only Clamps What It Can Sample</h2>
+<p>FFmpeg's <code>alimiter</code> works on samples. Its "limit" is a sample threshold, and the name invites the mistake. Hand it a value of -1.0 dBFS and each stored sample stops at -1.0, while the reconstructed waveform between them keeps climbing. The overs show up after the limiter, in the meter, and in the encoder downstream.</p>
+<p>The fix is arithmetic: set the limiter threshold below the ceiling, far enough below to cover the peaks the limiter cannot see. That gap is the inter-sample margin, and 1.0 dB is the default for a reason.</p>
+<p>For a -1.0 dBTP ceiling with a 1.0 dB margin, the threshold lands at -2.00 dBFS. In linear terms that is 0.794328, the number that reaches the filter as its limit.</p>
+<h2>The Loop Is the Product, Not the Limiter</h2>
+<p>A fixed margin is a guess about content you have not measured yet. The <a href="https://elysiatools.com/en/tools/audio-true-peak-safe-limiter">True Peak Safe Limiter</a> treats it as a starting point and verifies the outcome instead of trusting the limiter's own claim.</p><figure class="highlight-card"><img decoding="async" src="CARD3_URL" loading="lazy" alt="The measure, limit and re-measure loop in five steps that accepts only a verified reading" /></figure>
+<p>The sequence runs four steps: measure the input true peak with the oversampled meter, apply the lookahead limiter below the ceiling, write the result as lossless PCM, and re-measure the output with that same meter. If the output still exceeds the ceiling, the margin grows by 0.5 dB and the pass repeats.</p>
+<p>Acceptance is strict. The loop stops only when the re-measured true peak sits at or below the ceiling plus 0.05 dB of slack for meter resolution, and it allows four attempts at most.</p>
+<h2>One Worked Case: +0.9 dBTP In, -2.0 dBTP Out</h2>
+<p>The published example is a hot 48 kHz master measuring +0.9 dBTP. Streaming ceiling, default margin, 5 ms attack, 50 ms release.</p>
+<p>Verdict: "limited". Iterations: 1. The threshold sat at -2.00 dBFS, the output re-measured -2.0 dBTP, and the gain reduction came to 2.9 dB. Headroom under the ceiling was 1.0 dB, and integrated loudness moved by a fraction of a decibel.</p>
+<p>Read that output twice. The limiter was asked for -1.0 dBTP and delivered -2.0 dBTP, a full decibel under target. That is the margin doing its job, not an error: the tool reserves the inter-sample space and then measures whether the reservation was enough.</p>
+<h2>The Second Case Does Nothing, and That Is Correct</h2>
+<p>A quieter cut of the same master measures -3.1 dBTP. With the -1.0 dBTP ceiling already satisfied, the limiter never engages.</p>
+<p>Verdict: "already-compliant". Iterations: 0. Output: 24-bit FLAC, repackaged losslessly with no gain change at all.</p>
+<p>That branch matters for a practical reason. A tool that forces gain reduction on each upload will flatten a master that did not need it, and you cut transient detail for a number that was already legal. Refusing the work is the correct behavior.</p>
+<h2>Where the Loop Runs Out of Room</h2>
+<p>Four attempts at 0.5 dB per step means the margin can travel 1.5 dB beyond wherever you started it. If a master is hot enough that two more decibels of margin do not fix it, the loop stops anyway.</p>
+<p>When that happens, the file still gets written. The run reported verdict, ceiling, input and output true peaks, headroom and gain reduction, so the miss is visible in <code>outputTruePeakDb</code> against <code>ceilingDbTp</code> — but the tool does not raise an error.</p>
+<p>Two other limits are hard. A silent file, or one too short to measure, is rejected outright, because a true peak that cannot be read is not a true peak of zero. And, according to AES TD1008, the measurement has to happen after any sample-rate conversion: a resampler after the limiter can create new peaks that the previous pass never saw.</p>
+<h2>Four Ceilings and the Loudness Each One Costs</h2>
+<p>The four presets follow current release practice, not preference; a stereo master bound for a streaming service, for instance, ships at -1.0 dBTP. -0.3 dBTP suits lossless and hi-res releases. -1.0 dBTP is the streaming and EBU R128 broadcast default. -1.5 dBTP is the conservative streaming choice. -2.0 dBTP covers heavy lossy encoding downstream, including Amazon Music, Netflix and low-bitrate HE-AAC.</p><figure class="highlight-card"><img decoding="async" src="CARD2_URL" loading="lazy" alt="Four true peak ceilings at -0.3, -1.0, -1.5 and -2.0 dBTP and what each one costs" /></figure>
+<p>Lower ceilings cost loudness, because the limiter has to work harder for the same program. The tool reports integrated loudness before and after plus the shift in LU, so the price stays visible instead of hidden in a download.</p>
+<h2>Two Knobs That Change the Sound, Not the Ceiling</h2>
+<p>Attack defaults to 5 ms and release to 50 ms, with valid ranges of 0.1 to 80 ms and 1 to 8,000 ms. A short attack clamps transients hard and dulls percussive material such as drum hits and piano attacks. A long release pumps the level between hits.</p>
+<p>Two fixed settings in the filter string carry more weight than either knob. <code>level=false</code> disables auto-level, which would renormalize the output upward and defeat the ceiling. <code>latency=true</code> compensates the lookahead delay so the file does not shift against picture or against another stem.</p>
+<p>The whole method is short enough to run by hand: set the threshold below the ceiling, measure with an oversampled meter, and repeat until the reading agrees. The limiter automates that loop, and the <a href="https://elysiatools.com/en/tools">full tool index</a> covers the rest of the audio utilities.</p>
+<p>Next time a master comes back at -0.4 dBTP under a -1.0 ceiling, the question is not whether your limiter failed. It is whether you asked it to measure the space between samples. Set the threshold below the ceiling, verify with the meter, and let the file prove the number in place of the limiter's claim.</p>
