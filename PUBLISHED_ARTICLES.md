@@ -2620,3 +2620,5 @@
 - 2026-12-02 | [Fifteen Digits, No Check Digit: What an IMSI Validator Proves](https://blog.flowrust.com/2026/12/02/imsi-validator-field-guide-when-fifteen-digits-and-no-check-digit-decide-valid/) | WP 9658 | imsi-validator | score 0.9843/A
 
 - 2026-12-02 | [Why Your Limiter Can Hold -1 dBFS but Not -1 dBTP](https://blog.flowrust.com/2026/12/02/true-peak-safe-limiter-field-guide-when-a-sample-peak-ceiling-ships-overs-and-the-re-measure-loop-catches-them/) | WP 9698 | audio-true-peak-safe-limiter | score 0.9920/A | poster + 3 cards
+
+- 2026-12-03 | [Two Tm Formulas, 9.6 Degrees Apart — Why It Matters](https://blog.flowrust.com/2026/12/03/oligo-melting-temperature-two-formulas-disagree/) | WP 9737 | oligo-melting-temperature | score 0.9842/A | poster + 3 cards
