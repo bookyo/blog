@@ -2622,3 +2622,5 @@
 - 2026-12-02 | [Why Your Limiter Can Hold -1 dBFS but Not -1 dBTP](https://blog.flowrust.com/2026/12/02/true-peak-safe-limiter-field-guide-when-a-sample-peak-ceiling-ships-overs-and-the-re-measure-loop-catches-them/) | WP 9698 | audio-true-peak-safe-limiter | score 0.9920/A | poster + 3 cards
 
 - 2026-12-03 | [Two Tm Formulas, 9.6 Degrees Apart — Why It Matters](https://blog.flowrust.com/2026/12/03/oligo-melting-temperature-two-formulas-disagree/) | WP 9737 | oligo-melting-temperature | score 0.9827/A | poster + 3 cards
+
+- 2026-12-03 | [Base45 Is 12% Longer Than Base64. That's Why the QR Code Is Smaller.](https://blog.flowrust.com/2026/12/03/base45-12-percent-longer-23-percent-smaller-qr/) | WP 9761 | base45-converter | score 0.9040/A | poster + 3 cards
