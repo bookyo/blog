@@ -2624,3 +2624,5 @@
 - 2026-12-03 | [Two Tm Formulas, 9.6 Degrees Apart — Why It Matters](https://blog.flowrust.com/2026/12/03/oligo-melting-temperature-two-formulas-disagree/) | WP 9737 | oligo-melting-temperature | score 0.9827/A | poster + 3 cards
 
 - 2026-12-03 | [Base45 Is 12% Longer Than Base64. That's Why the QR Code Is Smaller.](https://blog.flowrust.com/2026/12/03/base45-12-percent-longer-23-percent-smaller-qr/) | WP 9761 | base45-converter | score 0.9040/A | poster + 3 cards
+
+- 2026-12-04 | [What a PDF Diff Cannot See: The Text Layer Is a Reconstruction](https://blog.flowrust.com/2026/12/04/pdf-diff-field-guide-what-the-text-layer-cannot-show-2026-12-04/) | WP 9788 | pdf-diff | score 0.9927/A | poster + 3 cards
