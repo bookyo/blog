@@ -2626,3 +2626,5 @@
 - 2026-12-03 | [Base45 Is 12% Longer Than Base64. That's Why the QR Code Is Smaller.](https://blog.flowrust.com/2026/12/03/base45-12-percent-longer-23-percent-smaller-qr/) | WP 9761 | base45-converter | score 0.9040/A | poster + 3 cards
 
 - 2026-12-04 | [What a PDF Diff Cannot See: The Text Layer Is a Reconstruction](https://blog.flowrust.com/2026/12/04/pdf-diff-field-guide-what-the-text-layer-cannot-show-2026-12-04/) | WP 9788 | pdf-diff | score 0.9927/A | poster + 3 cards
+
+- 2026-12-05 | [Test Pollution Is a Graph Problem, Not a Discipline Problem](https://blog.flowrust.com/2026/12/05/pytest-fixture-graph-and-mock-leak-field-guide-2026-12-05/) | WP 9812 | pytest-conftest-fixture-dependency-graph-and-mock-patch-leak-detector | score 0.9508/A | poster + 3 cards
