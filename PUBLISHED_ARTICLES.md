@@ -2628,3 +2628,5 @@
 - 2026-12-04 | [What a PDF Diff Cannot See: The Text Layer Is a Reconstruction](https://blog.flowrust.com/2026/12/04/pdf-diff-field-guide-what-the-text-layer-cannot-show-2026-12-04/) | WP 9788 | pdf-diff | score 0.9927/A | poster + 3 cards
 
 - 2026-12-05 | [Test Pollution Is a Graph Problem, Not a Discipline Problem](https://blog.flowrust.com/2026/12/05/pytest-fixture-graph-and-mock-leak-field-guide-2026-12-05/) | WP 9812 | pytest-conftest-fixture-dependency-graph-and-mock-patch-leak-detector | score 0.9508/A | poster + 3 cards
+
+- 2026-12-06 | [Why Half the Light Is Only 0.30 Absorbance](https://blog.flowrust.com/2026/12/06/absorbance-transmittance-converter/) | WP 9868 | absorbance-transmittance-converter | score 0.9237/A | poster + 3 cards
