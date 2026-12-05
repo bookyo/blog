@@ -2280,3 +2280,15 @@ Audit-only run; **1 defect class found and fixed on 2 posts** (2 content-only PO
 - **Publish:** `date_gmt 2026-12-04T16:15:52` sent alone (no `date` field); stored `date_gmt` unchanged, `date` = 2026-12-05T00:15:52 (+8h) = CST 00:15, status publish, `featured_media 0`. 1-POST 0-PATCH.
 - **Audit:** REST raw AND rendered identical in shape — poster 1, cards 3, h2 8, h1 0, h3 0, p 23/23, 0 empty `<p>`, 0 `<p><figure`, 0 `</figure></p>`, 0 pipe-table leak, 0 markdown-link leak, 0 backslashes, 0 orphaned code, 4 imgs all with non-empty alts. 4/4 PNGs 200 `image/png` (1080x800 + 3x1600x900). Live DOM (`article`): h1 1 = `.entry-title` (0 body h1), h2 9 = 8 body + 1 post-nav chrome, h3 0, cards 3, poster 1, `p_empty` 0, h2 containing a block 0, li 10 = 6 body + 4 share-widget, ul 2. After `scrollIntoView` the images resolve 1080x800 + 3x1600x900 (LiteSpeed placeholder in `currentSrc`, real file in `data-src`).
 - **Score floors hit:** none — the article was written with ending-first (reverse-retraction close, ~95 words) and no footer link inside the closing paragraph.
+
+## 2026-12-05 04:38 UTC — WP 9841 — plus codes (1-POST, 0-PATCH)
+
+- **Title:** Plus Codes Are Grids, Not Coordinates: The 56 km Shortcut
+- **Tool:** open-location-code-plus-codes-encoder-decoder (Geography)
+- **URL:** https://blog.flowrust.com/2026/12/05/open-location-code-plus-codes-encoder-decoder/
+- **Score:** 0.9233 / A (title 1.0, ending 1.0, readability 1.0, voice 0.907, evidence 0.78)
+- **Assets:** poster 1080x800 + 3 cards 1600x900 (PIL network theme; pre-measure gate all-clear)
+- **Structure:** 0 body h1, 8 h2, 0 h3, 3 highlight cards, 1 poster, 3 elysiatools anchors (validated against tool-manifest)
+- **Audit:** audit_post_content 0 findings (raw + rendered); live DOM 1 theme h1 / 8 h2 / 3 cards / 4 imgs at correct naturalWidth; 6/6 URLs 200
+- **Numbers independently derived:** OLC encoder implemented from spec; reproduces manifest example 849VCWC8+Q9W; 0/3000 round-trip failures; recovery boundary measured at 0.4995 deg (55.60 km N-S / 44.16 km E-W at 37.42N)
+- **Defect caught pre-publish by vision_analyze:** poster read 11 Characters -> 11 Digits (code is 11 digits / 12 chars with the plus)
