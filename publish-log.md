@@ -2292,3 +2292,16 @@ Audit-only run; **1 defect class found and fixed on 2 posts** (2 content-only PO
 - **Audit:** audit_post_content 0 findings (raw + rendered); live DOM 1 theme h1 / 8 h2 / 3 cards / 4 imgs at correct naturalWidth; 6/6 URLs 200
 - **Numbers independently derived:** OLC encoder implemented from spec; reproduces manifest example 849VCWC8+Q9W; 0/3000 round-trip failures; recovery boundary measured at 0.4995 deg (55.60 km N-S / 44.16 km E-W at 37.42N)
 - **Defect caught pre-publish by vision_analyze:** poster read 11 Characters -> 11 Digits (code is 11 digits / 12 chars with the plus)
+
+## 2026-12-06 00:53 CST (2026-12-05T16:53:08 UTC) — WP 9868 — Absorbance<->Transmittance Converter
+
+- **Tool:** `absorbance-transmittance-converter` — Absorbance<->Transmittance Converter (A = -log10 T) — category Education
+- **Title:** Why Half the Light Is Only 0.30 Absorbance
+- **URL:** https://blog.flowrust.com/2026/12/06/absorbance-transmittance-converter/
+- **Score:** 0.9237 / A (article-writer scorer; title 1.0 hook 1.0 transitions 1.0 ending 1.0 medium_fit 1.0, weakest readability 0.84 / specificity 0.84)
+- **Assets:** poster 1080x800 + 3 cards 1600x900 (PIL canonical templates; pre-measure gate all OK; vision_analyze 4/4 clean)
+- **Structure:** 0 body h1, 8 h2, 0 h3, 3 highlight cards, 1 poster, 4 imgs, p balance 23/23
+- **Audit:** raw == rendered (0 empty p, 0 placeholders, 0 doubled uploads path); 4/4 images 200 image/png with alt; 2 unique elysiatools anchors 200; live DOM inside entry-content 0 h1 / 8 h2 / 3 cards / 4 imgs / li 17 = 13 body + 4 share widget; 0 data-cfemail on live page
+- **date_gmt:** sent 2026-12-05T16:53:08 only; stored exactly, date - date_gmt = 8.0 h
+- **Numbers independently derived:** A=T mapping recomputed for all landmarks; error propagation dA = 0.4343*(dT/T) differentiated, precision optimum solved at A = 0.434 (T = 1/e), table 0.82% -> 43.4% at 0.3 %T
+- **Defects caught pre-publish:** one raw `<p>` wrapper and one meta-comment line leaked into the draft (both removed before md_to_html); card3 tile "A 3" re-rendered as "A > 3"
